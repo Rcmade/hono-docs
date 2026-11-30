@@ -34,6 +34,9 @@ export const VALIDATOR_TARGETS = [
 
 export const PROJECT_CACHE_DIR_NAME = ".hono-docs";
 
+/** Bump when generation output semantics change. */
+export const GENERATOR_CACHE_VERSION = 1;
+
 export const VALIDATOR_LIBRARIES = [
   "zod",
   "valibot",

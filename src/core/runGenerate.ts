@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path, { resolve } from "node:path";
 import yaml from "yaml";
 import {
+  GENERATOR_CACHE_VERSION,
   OPENAPI_OPERATION_METHODS,
   PROJECT_CACHE_DIR_NAME,
 } from "../utils/constants";
@@ -77,7 +78,7 @@ export async function runGenerate(
       }
     })();
     const globalHash = cache.hashString(
-      pkgVersion + configContent + tsConfigContent,
+      pkgVersion + GENERATOR_CACHE_VERSION + configContent + tsConfigContent,
     );
     cache.checkGlobal(globalHash);
   }
