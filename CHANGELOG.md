@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.4.4](https://github.com/rcmade/hono-docs/compare/v1.4.3...v1.4.4) (2026-12-25)
+
+
+### Features
+
+* add remote cli notice and update notifier with tests and documentation updates ([300688d](https://github.com/rcmade/hono-docs/commit/300688df2f6cc453c0492e928534bfeeae840303))
+
 ## [1.4.0](https://github.com/rcmade/hono-docs/compare/v1.3.0...v1.4.0) (2026-08-27)
 
 
