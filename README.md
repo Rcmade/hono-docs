@@ -14,6 +14,8 @@
   <img src="https://img.shields.io/badge/Hono-v4%2B-orange?style=flat-square" alt="Hono v4+" />
 </p>
 
+**Managing API & CI secrets?** Keep `.env` files synced across dev, staging, and CI without pasting them in Slack — try [**Ray Secrets**](https://secrets.rcmade.io/?utm_source=hono-docs&utm_medium=readme-top) (free for up to 3 seats).
+
 ---
 
 ## Why hono-docs?
@@ -314,6 +316,29 @@ const docs = new Hono()
 
 ---
 
+## 🔐 A note on `.env` files
+
+`hono-docs` doesn't need any secrets, but your Hono app probably does.
+
+I also build [Ray Secrets](https://secrets.rcmade.io/?utm_source=hono-docs&utm_medium=readme-ecosystem),
+a hosted, closed-source secrets manager. It injects environment variables
+into your app at runtime, so you don't have to pass `.env` files around:
+
+```bash
+ray login
+ray init
+ray sync                    # first-time environment sync
+ray run -- npm run dev
+```
+
+It's free for up to 3 team members. Secrets are encrypted at rest on our
+servers, but it is not zero-knowledge
+([security details](https://secrets.rcmade.io/security)).
+
+`hono-docs` is MIT licensed and works fully without it.
+
+---
+
 ## 💡 Feature Guide
 
 ### 1. Multi-Library Validation Inference
@@ -511,6 +536,7 @@ await runWatch("./hono-docs.ts");
 A complete reference application is included in the repository:
 
 **[`examples/basic-app/`](https://github.com/rcmade/hono-docs/tree/main/examples/basic-app)**
+
 - Modular route architecture with `auth`, `products`, `orders`, and `tracking` route groups
 - Zod-validated request bodies and query parameters
 - JSDoc annotations for summaries, tags, and response descriptions
@@ -544,5 +570,11 @@ Distributed under the **MIT License**. See [`LICENSE`](https://github.com/rcmade
 - **npm package** → [npmjs.com/package/@rcmade/hono-docs](https://www.npmjs.com/package/@rcmade/hono-docs)
 
 If `hono-docs` saves you time, a ⭐ on [GitHub](https://github.com/rcmade/hono-docs) helps other Hono developers discover it.
+
+---
+
+## More from rcmade
+
+- [**Ray Secrets**](https://secrets.rcmade.io/?utm_source=hono-docs&utm_medium=readme-footer) — Zero-friction `.env` and secret management for dev teams and agencies (free for up to 3 seats, $5/seat after).
 
 <p align="center">Built with ❤️ for the <a href="https://hono.dev">Hono</a> community.</p>

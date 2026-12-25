@@ -2,6 +2,7 @@
 import yargs, { Options } from "yargs";
 import { hideBin } from "yargs/helpers";
 import { runGenerate, runWatch } from "../core";
+import { checkAndNotify } from "./notifier";
 
 const sharedOptions = {
   config: {
@@ -37,6 +38,7 @@ yargs(hideBin(process.argv))
           await runWatch(argv.config, { noCache });
         } else {
           await runGenerate(argv.config, { noCache });
+          await checkAndNotify();
         }
       } catch (e) {
         console.error("❌", e);
@@ -52,11 +54,15 @@ yargs(hideBin(process.argv))
       try {
         const noCache = argv.cache === false || argv["no-cache"] === true;
         await runGenerate(argv.config, { noCache, validate: true });
+        await checkAndNotify();
       } catch (e) {
         console.error("❌", (e as Error).message);
         process.exit(1);
       }
     },
+  )
+  .epilog(
+    "More from rcmade: Ray Secrets — manage .env & CI secrets across dev, staging, and prod (https://secrets.rcmade.io/?utm_source=hono-docs&utm_medium=cli-help)",
   )
   .demandCommand(1)
   .help()
